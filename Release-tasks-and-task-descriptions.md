@@ -45,7 +45,7 @@
   - [ ] Re-extract metadata once all issues have been updated/corrected
   - [ ] Create records with re-extracted/updated metadata
 
-- [ ] **Final Steps**
+- [ ] **Pre-release prep**
   - [ ] Create milestone and add all release issues to milestone
   - [ ] Commit records to `ror-updates` release branch
   - [ ] Create and validate relationships file
