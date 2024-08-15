@@ -75,7 +75,7 @@
 
 # Overview: Description of tasks
 
-The following are the steps required to process issues and prepare them for release, including triage, metadata extraction, tests, record creation and final release activities.
+The following are the steps required to process issues and prepare them for release, including triage, metadata extraction, tests, record creation, and pre and post release activities.
 
 # Triage All Issues
 
