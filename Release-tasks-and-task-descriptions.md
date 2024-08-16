@@ -152,7 +152,7 @@ Remove any URL formatting from the identifiers. For ISNI identifiers, format as 
 
 #### Aliases, labels, and acronyms
 
-Verify that the aliases, labels, and acronyms provided occur on the organization's site or are included in affiliation usage. Pay attention to the assignment of name values in the request and reassign to the correct fields as needed. Add languages for all. 
+Verify that the aliases, labels, and acronyms provided occur on the organization's site or are included in affiliation usage. Pay attention to the assignment of name values in the request and reassign to the correct fields as needed. Add languages for all. Refer to the [LOC standard](https://www.loc.gov/standards/iso639-2/php/English_list.php) for identifying language codes. 
 
 #### Relationships
 
