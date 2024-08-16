@@ -116,6 +116,8 @@ All issues/records have the status active, unless otherwise indicated in the req
 
 `Status: inactive`
 
+ROR does not create new withdrawn records. This status is reserved for records created in error and only used in update requests. 
+
 
 #### Website
 
@@ -293,12 +295,54 @@ Review the encoding relative to the record and description of change to verify i
 
 All requests should have the appropriate labels assigned to indicate their type, character, and complexity. 
 
+| Label               | Description                                                                               |
+|---------------------|-------------------------------------------------------------------------------------------|
+| lion                | High-complexity issue                                                                     |
+| jaguar              | Medium-complexity issue                                                                   |
+| kitten              | Low-complexity issue                                                                      |
+| level 1             | Higher priority (primarily new record requests)                                           |
+| level 2             | Medium priority (primarily metadata changes to principal fields for discovery and disambiguation) |
+| level 3             | Lower priority (all other metadata changes)                                               |
+| already in ror      | ROR ID already exists                                                                     |
+| duplicate           | This issue or pull request already exists                                                 |
+| hold for later      | To be processed at a later point                                                          |
+| merge records       | Two or more records need to be merged                                                     |
+| split record        | Split record into one or more records                                                     |
+| new record          | Add a new ROR record                                                                      |
+| update record       | Update an existing ROR record                                                             |
+| cleanup             | Cleanup work to fix data issues involving a high volume of records                        |
+| needs discussion    | Issue requires a policy-related discussion or decision                                    |
+| non-request         | A general question or comment as opposed to a specific request                            |
+| out of scope        | Not in scope for ROR                                                                      |
+| org-requested       | This request came from the organization in question                                       |
+| project             | A longer-term and larger-scale curation task, typically involving bulk updates to a set of records |
+| training            | Issue useful for training                                                                 |
+| triage needed       | Request needs to be triaged by curation lead                                              |
 
 ## Approve, Deny, Hold for Processing, or Request Curator Reviews
+
+Use the curator evaluations workflows for [new record requests](https://github.com/ror-community/ror-updates/wiki/Curator-Evaluation-Workflow:-New-Records) and 
+[ updates to existing records](https://github.com/ror-community/ror-updates/wiki/Curator-Evaluation-Workflow:-Updates-to-Existing-Records) to assess all requests. Once reviewed, provide a comment approving, denying, requesting an additional review by a curator, or indicating that the request will be put on hold for additional review, contact with the requestor, or until further evidence of meeting ROR's criteria for inclusion are met.
 
 
 ## Assign Issues to the Correct Project Column
 
+Once each request has been triaged, reviewed, and labeled, assign to the appropriate project column.
+
+
+| Label                            | Description                                                                                                             |
+|----------------------------------|-------------------------------------------------------------------------------------------------------------------------|
+| To do (ready for review)         | Issues here are a holding pen for work in progress                                                                       |
+| Second Review                    | Issues here require additional review by a curation team member                                                         |
+| Needs discussion                 | Issues here require further team discussion and potential consultation with requestors                                   |
+| Ready for sign-off / metadata QA | Requests here are approved and ready for metadata prep                                                                   |
+| Approved                         | QA complete on metadata and approved, but not yet moved into a release                                                   |
+| Ready for production release     | Ready to be included in the next release                                                                                 |
+| Done (Released on Production)    | Issue has been released on production                                                                                    |
+| Declined requests                | Requests declined because they are (1) out of scope, (2) duplicate an existing request, or (3) duplicate information already in ROR |
+| Hold for later                   | These requests cannot yet be processed due to insufficient information or incomplete functionality                       |
+| Projects                         | These are projects involving bulk analysis/bulk processing of sets of records                                            |
+| Cleanup                          | Cleanup work that is needed to fix data issues involving a high volume of records across the registry                    |
 
 # Release Candidates Identified
 
