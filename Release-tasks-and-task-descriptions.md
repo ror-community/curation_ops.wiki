@@ -94,7 +94,7 @@ Remove any extraneous text from the issue that is populated as a result of the f
 
         alias_1; alias_2; alias_3
 
-All name values should additionally be appended with an asterisk and the name of their language or the ISO 639-1 language code for each instance of a name. Refer to the [LOC standard](https://www.loc.gov/standards/iso639-2/php/English_list.php) for identifying language coes. For example, if a record had both a Spanish and Japanese label, it would be represented in the labels field as follows: 
+All name values should additionally be appended with an asterisk and the name of their language or the ISO 639-1 language code for each instance of a name. Refer to the [LOC standard](https://www.loc.gov/standards/iso639-2/php/English_list.php) for identifying language codes. For example, if a record had both a Spanish and Japanese label, it would be represented in the labels field as follows: 
 
         Spanish_label*es; Japanese_label*Japanese
 
@@ -102,7 +102,7 @@ Prefer use of the language code over language name. Language names have to be ma
 
 
 #### Name
-Verify that the organization name provided in the `name` field corresponds to that for the organization and tag the corresponding language on the name. This can be determined by checking the organization's site for title information or the name included in the copyright statement. Except where otherwise indicated in the request, assign to the name value the name in the language used by the organization on their site. If the name used by the organization is rendered in a non-Latin character script, add the non-Latin character value as a label in the request. If any other names appear on the organization's site outside the title or copyright sections, add these to the aliases field. 
+Verify that the organization name provided in the `name` field corresponds to that for the organization and tag the corresponding language on the name. Refer to the [LOC standard](https://www.loc.gov/standards/iso639-2/php/English_list.php) for identifying language codes. This can be determined by checking the organization's site for title information or the name included in the copyright statement. Except where otherwise indicated in the request, assign to the name value the name in the language used by the organization on their site. If the name used by the organization is rendered in a non-Latin character script, add the non-Latin character value as a label in the request. If any other names appear on the organization's site outside the title or copyright sections, add these to the aliases field. 
 
 Company names are additionally appended with their country name in parentheses to disambiguate national-level manifestations, e.g.: 
 
