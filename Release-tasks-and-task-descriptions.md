@@ -17,9 +17,10 @@
     - [ ] Add any necessary comments
     - [ ] Update column assignment in project
     - [ ] Close duplicate record issues
-  - [ ] Re-extract metadata once all issues have been updated/corrected
+  - [ ] Perform bulk update in validation mode
 
 - [ ] **Create Records**
+  - [ ] Create records with extracted metadata
   - [ ] Run post-creation tests on records
     - [ ] New records
       - [ ] Check JSON integrity
@@ -30,13 +31,11 @@
       - [ ] Check for production duplicates
       - [ ] Check for duplicate external IDs
       - [ ] Check for IDs on production
-      - [ ] Perform bulk create in validation mode
     - [ ] Update records
       - [ ] Check JSON integrity
       - [ ] Check for duplicate values
       - [ ] Check for leading/trailing spaces
       - [ ] Check for unprintable characters
-      - [ ] Perform bulk update in validation mode
   - [ ] Update issues based on post-creation tests
     - [ ] Correct issue metadata
     - [ ] Add any necessary comments
