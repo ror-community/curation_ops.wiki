@@ -250,7 +250,7 @@ Update: ror_display.replace==New Name*en | label.delete==Old Name*en | alias.add
 4. External IDs: 
    - If not existing, add to both preferred and all fields
    - If existing, add to all field
-   - To assert a new preferred value, replace preferred and add to all
+       - To assert a new preferred value, replace preferred and add to all
 
 ## Automated Triage of All Issues
 
