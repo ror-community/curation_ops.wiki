@@ -9,10 +9,11 @@
   - [ ] Assign issues to the correct project column
 
 - [ ] **Release Candidates Identified**
-  - [ ] Conduct secondary review of all issues
+  - [ ] Review all issues for project status and label assignments
   - [ ] Extract release metadata for all issues in Ready for Sign-off/Metadata QA project column
   - [ ] Run pre-release tests on extracted metadata
-  - [ ] Update issues based on pre-release tests
+  - [ ] Conduct secondary review of all issues
+  - [ ] Update issues based on second review  and pre-release tests
     - [ ] Correct issue metadata
     - [ ] Add any necessary comments
     - [ ] Update column assignment in project
@@ -345,8 +346,36 @@ Once each request has been triaged, reviewed, and labeled, assign to the appropr
 
 # Release Candidates Identified
 
-## Conduct Secondary Review of All Issues
+## Review All Issues for Project Status and Label Assignments
 
+Verify that all records that have been triaged are part of the project and are assigned to the correct project column. This can be accomplished with an issue search for issues that do not have a triage label and are not assigned to the project:
+
+- `is:issue is:open -project:ror-community/19 label:"triage"`
+   - `is:issue`: Filters for issues (not pull requests).
+   - `is:open`: Filters for issues that are still open.
+   - `-project:ror-community/19`: Excludes issues assigned to project 19 of the "ror-community" repository.
+   - `label:"triage"`: Filters issues with the "triage" label.
+
+Similarly, check for any missing or mixed-up  labels for new and update record requests. These are used to identify and extract the corresponding metadata, so they need to be correctly assigned. This can be accomplished by searching for misaligned issues and title text:
+
+- `is:issue is:open label:"new record" "Modify the"`
+   - `is:issue`: Filters for issues.
+   - `is:open`: Filters for open issues.
+   - `label:"new record"`: Filters for issues with the "new record" label.
+   - `"Modify the"`: Filters for issues where the title contains the text "Modify the."
+
+- `is:issue is:open label:"update record" "Add a new"`
+   - `is:issue`: Filters for issues.
+   - `is:open`: Filters for open issues.
+   - `label:"update record"`: Filters for issues with the "update record" label.
+   - `"Add a new"`: Filters for issues where the title contains the text "Add a new."
+
+Records without new or update record tags can be seen in the ROR updates project by switching to the table view and applying the following filter:
+
+- `status:"Ready for sign-off / metadata QA" -label:"new record"  -label:"update record"`
+    - `status:"Ready for sign-off / metadata QA"`: Filters issues with the status "Ready for sign-off / metadata QA."   
+    - `-label:"new record"`: Excludes issues with the "new record" label.
+    - `-label:"update record"`: Excludes issues with the "update record" label.
 
 ## Extract Release Metadata for All Issues in Ready for Sign-off/Metadata QA Project Column
 
@@ -354,7 +383,10 @@ Once each request has been triaged, reviewed, and labeled, assign to the appropr
 ## Run Pre-Release Tests on Extracted Metadata
 
 
-## Update Issues Based on Pre-Release Tests
+## Conduct Secondary Review of All Issues
+
+
+## Update Issues Based on Second Review  and Pre-release Tests
 
 
 ### Correct Issue Metadata
