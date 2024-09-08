@@ -333,6 +333,7 @@ Once each request has been triaged, reviewed, and labeled, assign to the appropr
 | Label                            | Description                                                                                                             |
 |----------------------------------|-------------------------------------------------------------------------------------------------------------------------|
 | To do (ready for review)         | Issues here are a holding pen for work in progress                                                                       |
+| In Progress                    | Issues here are in progress. Primarily bulk submissions and other project issues.                                                         |
 | Second Review                    | Issues here require additional review by a curation team member                                                         |
 | Needs discussion                 | Issues here require further team discussion and potential consultation with requestors                                   |
 | Ready for sign-off / metadata QA | Requests here are approved and ready for metadata prep                                                                   |
@@ -378,6 +379,8 @@ Records without new or update record tags can be seen in the ROR updates project
     - `-label:"update record"`: Excludes issues with the "update record" label.
 
 ## Extract Release Metadata for All Issues in Ready for Sign-off/Metadata QA Project Column
+
+Use the [script for extracting record metadata from issues](https://github.com/ror-community/curation_ops/tree/main/get_record_metadata) to create the new and update records files from the issues in the Ready for Sign-off/Metadata QA column. 
 
 
 ## Run Pre-Release Tests on Extracted Metadata
