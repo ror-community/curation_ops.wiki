@@ -382,32 +382,29 @@ Records without new or update record tags can be seen in the ROR updates project
 
 Use the [script for extracting record metadata from issues](https://github.com/ror-community/curation_ops/tree/main/get_record_metadata) to create the new and update records files from the issues in the Ready for Sign-off/Metadata QA column. 
 
-## Run Pre-Release Tests on Extracted Metadata
+Here's the reorganized and improved version of the section:
+
+## Pre-Release Testing and Review
+
+### Run Pre-Release Tests on Extracted Metadata
 Run the following tests on the extracted metadata, using the instructions in their corresponding READMEs:
-  1. [Validate New Updates CSVs](https://github.com/ror-community/curation_ops/tree/main/tests/validate_new_updates_csvs)
-  2. [Check for Duplicate External IDs](https://github.com/ror-community/curation_ops/tree/main/tests/check_for_duplicate_external_ids)
-  3. [Duplicate URL Check](https://github.com/ror-community/curation_ops/tree/main/tests/duplicate_url_check)
-  4. [Address Validation](https://github.com/ror-community/curation_ops/tree/main/tests/address_validation)
-  5. [In-Release Duplicate Check](https://github.com/ror-community/curation_ops/tree/main/tests/in_release_duplicate_check)
+1. [Validate New Updates CSVs](https://github.com/ror-community/curation_ops/tree/main/tests/validate_new_updates_csvs)
+2. [Check for Duplicate External IDs](https://github.com/ror-community/curation_ops/tree/main/tests/check_for_duplicate_external_ids)
+3. [Duplicate URL Check](https://github.com/ror-community/curation_ops/tree/main/tests/duplicate_url_check)
+4. [Address Validation](https://github.com/ror-community/curation_ops/tree/main/tests/address_validation)
+5. [In-Release Duplicate Check](https://github.com/ror-community/curation_ops/tree/main/tests/in_release_duplicate_check)
 
-Correct any errors in the issue repeating extraction and the test until all problems have been addressed.
+Correct any errors in the issue, repeating extraction and tests until all problems have been addressed.
 
-## Conduct Secondary Review of All Issues
-- Once all tests are passing, do a manual review of all issues in the extracted metadata, scanning for errors. Refer to the new records and update records processing section for guidance.
+### Conduct Secondary Review of All Issues
+Once all tests are passing, perform a manual review of all issues in the extracted metadata, scanning for errors. Refer to the new records and update records processing section for guidance.
 
-## Update Issues Based on Second Review and Pre-release Tests
-
-### Correct Issue Metadata
-- Make any needed corrections based on test results and secondary review
-### Add Any Necessary Comments
-- Document any changes or reasons for corrections as comments in the issues
-### Update Column Assignment in Project
-- Reassign issues to appropriate columns based on their updated status
-### Close Duplicate Record Issues
-- Close any issues identified as duplicates and remove them from the project.
-
-## Re-Extract Metadata Once All Issues Have Been Updated/Corrected
-- After resolving all identified issues, re-run the metadata extraction process
+### Update Issues Based on Second Review and Pre-release Tests
+After completing the pre-release tests and secondary review, update the issues to reflect any changes:
+   - Update issues with corrections based on test results and secondary review
+   - Document any changes or reasons for corrections as comments in the issues where additional explanation is needed
+   - Reassign issues to appropriate columns based on their updated status
+   - Close any issues identified as duplicates and remove them from the project
 
 # Create Records
 
