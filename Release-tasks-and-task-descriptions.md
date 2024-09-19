@@ -382,30 +382,31 @@ Records without new or update record tags can be seen in the ROR updates project
 
 Use the [script for extracting record metadata from issues](https://github.com/ror-community/curation_ops/tree/main/get_record_metadata) to create the new and update records files from the issues in the Ready for Sign-off/Metadata QA column. 
 
-
 ## Run Pre-Release Tests on Extracted Metadata
+- Run the following tests, following the instructions in their corresponding READMEs:
+  1. [Validate New Updates CSVs](https://github.com/ror-community/curation_ops/tree/main/tests/validate_new_updates_csvs)
+  2. [Check for Duplicate External IDs](https://github.com/ror-community/curation_ops/tree/main/tests/check_for_duplicate_external_ids)
+  3. [Duplicate URL Check](https://github.com/ror-community/curation_ops/tree/main/tests/duplicate_url_check)
+  4. [Address Validation](https://github.com/ror-community/curation_ops/tree/main/tests/address_validation)
+  5. [In-Release Duplicate Check](https://github.com/ror-community/curation_ops/tree/main/tests/in_release_duplicate_check)
 
+Repeat each pre-release test to ensure all problems have been addressed. Continue this cycle of testing, reviewing, updating, and re-extracting until all issues are resolved and all tests pass successfully
 
 ## Conduct Secondary Review of All Issues
+- Manually Review all issues in light of the test results
 
-
-## Update Issues Based on Second Review  and Pre-release Tests
-
-
+## Update Issues Based on Second Review and Pre-release Tests
 ### Correct Issue Metadata
-
-
+- Make necessary corrections based on test results and secondary review
 ### Add Any Necessary Comments
-
-
+- Document changes and reasons for corrections
 ### Update Column Assignment in Project
-
-
+- Reassign issues to appropriate columns based on their updated status
 ### Close Duplicate Record Issues
-
+- Close any issues identified as duplicates during the testing process
 
 ## Re-Extract Metadata Once All Issues Have Been Updated/Corrected
-
+- After resolving all identified issues, re-run the metadata extraction process
 
 # Create Records
 
