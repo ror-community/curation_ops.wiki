@@ -388,11 +388,13 @@ Here's the reorganized and improved version of the section:
 
 ### Run Pre-Release Tests on Extracted Metadata
 Run the following tests on the extracted metadata, using the instructions in their corresponding READMEs:
-1. [Validate New Updates CSVs](https://github.com/ror-community/curation_ops/tree/main/tests/validate_new_updates_csvs)
-2. [Check for Duplicate External IDs](https://github.com/ror-community/curation_ops/tree/main/tests/check_for_duplicate_external_ids)
-3. [Duplicate URL Check](https://github.com/ror-community/curation_ops/tree/main/tests/duplicate_url_check)
-4. [Address Validation](https://github.com/ror-community/curation_ops/tree/main/tests/address_validation)
-5. [In-Release Duplicate Check](https://github.com/ror-community/curation_ops/tree/main/tests/in_release_duplicate_check)
+#### New and Update records
+- [Validate New Updates CSVs](https://github.com/ror-community/curation_ops/tree/main/tests/validate_new_updates_csvs)
+#### New records
+- [Check for Duplicate External IDs](https://github.com/ror-community/curation_ops/tree/main/tests/check_for_duplicate_external_ids)
+- [Duplicate URL Check](https://github.com/ror-community/curation_ops/tree/main/tests/duplicate_url_check)
+- [Address Validation](https://github.com/ror-community/curation_ops/tree/main/tests/address_validation)
+- [In-Release Duplicate Check](https://github.com/ror-community/curation_ops/tree/main/tests/in_release_duplicate_check)
 
 Correct any errors in the issue, repeating extraction and tests until all problems have been addressed.
 
