@@ -351,7 +351,7 @@ Once each request has been triaged, reviewed, and labeled, assign to the appropr
 
 Verify that all records that have been triaged are part of the project and are assigned to the correct project column. This can be accomplished with an issue search for issues that do not have a triage label and are not assigned to the project:
 
-- `is:issue is:open -project:ror-community/19 -label:"triage"`
+- `is:issue is:open -project:ror-community/19 -label:"triage needed"`
    - `is:issue`: Filters for issues (not pull requests).
    - `is:open`: Filters for issues that are still open.
    - `-project:ror-community/19`: Excludes issues assigned to project 19 of the "ror-community" repository.
