@@ -422,7 +422,7 @@ Rename the input files with the date and type, using the pattern {date}_{record_
 
 ## Create Release Branch and Commit Records
 
-Create a release branch off the main branch in [ror-updates](https://github.com/ror-community/ror-updates) using the pattern rc-v{release_version}{release_number}, e.g. rc-v1.54. In this branch create three directories: new, updates, and input_files. Add the records to the directory corresponding to their type and the CSV file used to generate them to the input_files directory. Commit to the branch with a basic commit message summarizing the action, e.g. "Adding all new records through 2024/10/17 for release v1.54."
+Create a release branch off the main branch in [ror-updates](https://github.com/ror-community/ror-updates) using the pattern `rc-v{release_version}{release_number}`, e.g. `rc-v1.54`. In this branch create three directories: `new`, `updates`, and `input_files`. Add the records to the directory corresponding to their type and the CSV file used to generate them to the input_files directory. Commit to the branch with a basic commit message summarizing the action, e.g. "Adding all new records through 2024/10/17 for release v1.54."
 
 
 ## Run Post-Creation Tests on Records
