@@ -410,9 +410,22 @@ After completing the pre-release tests and secondary review, update the issues t
 
 # Create Records
 
+It is generally better to create the new and update records in separate batches. Update records generally require less tests and are less complex, so prioritize creating those first, followed by new records, if possible. 
+
+## Create records via the API
+
+Using the extracted metadata files, create the release records via the API using the [create_records script](https://github.com/ror-community/curation_ops/tree/main/create_records). 
+
+For new records, you will need to reconcile the ROR IDs back into the input CSV file. This can be done by copying the ROR ID values in the report.csv file that is returned as part of the API response zip into input.csv. 
+
+Rename the input files with the date and type, using the pattern {date}_{record_type}_records_metadata.csv, e.g. 20241017_new_records_metadata_csv.
+
+## Create Release Branch and Commit Records
+
+Create a release branch off the main branch in [ror-updates](https://github.com/ror-community/ror-updates) using the pattern rc-v{release_version}{release_number}, e.g. rc-v1.54. In this branch create three directories: new, updates, and input_files. Add the records to the directory corresponding to their type and the CSV file used to generate them to the input_files directory. Commit to the branch with a basic commit message summarizing the action, e.g. "Adding all new records through 2024/10/17 for release v1.54."
+
 
 ## Run Post-Creation Tests on Records
-
 
 ### New Records
 Test new records for:
