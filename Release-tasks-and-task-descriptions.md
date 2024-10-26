@@ -72,6 +72,10 @@
   - [ ] Merge `ror-updates` release branch to main
   - [ ] Publish release notes
 
+
+- [ ] **During Release**
+  - [ ] Merge release branch to main and publish release notes before deploying to Zenodo
+
 - [ ] **Post-Release**
   - [ ] Update release issues with ROR IDs and close
   - [ ] Close milestone
