@@ -12,6 +12,12 @@
   - [ ] Review all issues for project status and label assignments
   - [ ] Extract release metadata for all issues in Ready for Sign-off/Metadata QA project column
   - [ ] Run pre-release tests on extracted metadata
+      - [ ] Validate New Updates CSVs
+      - [ ] Check for in-release duplicates
+      - [ ] Validate New Updates CSVs
+      - [ ] Address validation
+      - [ ] Check for duplicate external IDs
+      - [ ] Check for duplicate URLs
   - [ ] Conduct secondary review of all issues
   - [ ] Update issues based on second review  and pre-release tests
     - [ ] Correct issue metadata
@@ -28,9 +34,7 @@
       - [ ] Check for duplicate values
       - [ ] Check for leading/trailing spaces
       - [ ] Check for unprintable characters
-      - [ ] Check for in-release duplicates
       - [ ] Check for production duplicates
-      - [ ] Check for duplicate external IDs
       - [ ] Check for IDs on production
     - [ ] Update records
       - [ ] Check JSON integrity
@@ -429,25 +433,25 @@ Create a release branch off the main branch in [ror-updates](https://github.com/
 Run the following tests on records created using the instructions in their corresponding READMEs:
 
 ### Tests to Run
-- JSON integrity check
-- Duplicate values across fields
-- Leading/trailing whitespace/punctuation
-- Unprintable characters
-- Production duplicates (new records only)
-- IDs already in use on production
+- [JSON integrity check](https://github.com/ror-community/curation_ops/tree/main/tests/json_integrity_tests)
+- [Duplicate values across fields](https://github.com/ror-community/curation_ops/tree/main/tests/duplicate_values_check)
+- [Leading/trailing whitespace/punctuation](https://github.com/ror-community/curation_ops/tree/main/tests/leading_trailing)
+- [Unprintable characters](https://github.com/ror-community/curation_ops/tree/main/tests/unprintable_json)
+- [Production duplicates (new records only)](https://github.com/ror-community/curation_ops/tree/main/tests/on_production_duplicate_check)
+- [IDs already in use on production](https://github.com/ror-community/curation_ops/tree/main/tests/check_ids_on_prod)
 
-### If not first ran on CSV files
+### If not first ran on new record CSV input files
 
-- In-release duplicates (new records only)
-- Duplicate URLs
-- Duplicate external IDs
+- [In-release duplicates](https://github.com/ror-community/curation_ops/tree/main/tests/in_release_duplicate_check)
+- [Duplicate URLs](https://github.com/ror-community/curation_ops/tree/main/tests/duplicate_url_check)
+- [Duplicate external IDs](https://github.com/ror-community/curation_ops/tree/main/tests/check_for_duplicate_external_ids)
 
 For each test, review output, make corrections either directly in files or through re-extraction/creation, delete test results, and commit changes.
 
 ### Update Issues and Input CSV files After Tests
 After completing the test, update and issues to reflect any changes by:
 - Updating issues and CSV files with test-based corrections, such that they are consistent with any changes made in files. 
-- Documenting any neccessary context for any changes in issue comments
+- Documenting any necessary context for any changes in issue comments
 - Reassigning issues to the appropriate columns
 - Closing issues and removing from the project
 - Deleting rows from the input CSV files for any records that have been dropped from the release.
@@ -455,7 +459,7 @@ After completing the test, update and issues to reflect any changes by:
 
 ### Move Issues to Ready for Production Release
 
-Once all tests have been completed, use the move issues script to move the release issues to the `Ready for Production Release` column.
+Once all tests have been completed, use the [move issues script](https://github.com/ror-community/curation_ops/tree/main/move_to_column) to move the release issues to the `Ready for Production Release` column.
 
 
 # Pre-release prep
@@ -463,33 +467,32 @@ Once all tests have been completed, use the move issues script to move the relea
 
 ## Create Milestone and Add All Release Issues to Milestone
 
-[Create a milestone in ror-updates](https://github.com/ror-community/ror-updates/milestones/new), naming it with the release number (e.g v1.55). No due date or description is required. Note or copy the milestone number and use it in the script to add all issues to the milestone.
+[Create a milestone in ror-updates](https://github.com/ror-community/ror-updates/milestones/new), naming it with the release number (e.g v1.55). No due date or description is required. Note or copy the milestone number and use it in the script to [add all issues to the milestone](https://github.com/ror-community/curation_ops/tree/main/add_to_milestone).
 
 
 ## Add ROR IDs to requests that reference new records
 
-For requests that reference new records in their relationships field, add the corresponding ROR IDs to the requests that reference them from the new records that were generated, replacing the issue number references. Use the `new records relationship` to identify or additionally search and filter with the scripts for finding text in issues. 
+For requests that reference new records in their relationships field, add the corresponding ROR IDs to the requests that reference them from the new records that were generated, replacing the issue number references. Use the `new records relationship` label to identify or additionally search and filter with the scripts for finding text in issues. 
 
 ## Create and Validate Relationships File
 
-Once all requests have been updated with the new records ROR IDs, generate a CSV file all of all names and ROR IDs in the release directory using the script for getting all of these values. Then, proceed t use this as input to the create relationships script to generate a relationships CSV from the issues in the `Ready for Production Release` column (which the script references by default). Review the resulting relationship CSV file for any errors (identified by an error in the relationship type column) and spot check several relationship entries against their corresponding issues. Once reviewed, commit the relationships CSV to the release directory in the release branch.
-
+Once all requests have been updated with the new records ROR IDs, [generate a CSV file all of all names and ROR IDs in the release directory using the script for obtaining all of these values](https://github.com/ror-community/curation_ops/tree/main/utilities/get_all_ror_ids/get_all_ror_ids_from_directory). Then, proceed to use this as input to the [create relationships script](https://github.com/ror-community/curation_ops/tree/main/create_relationships_from_github) to generate a relationships CSV from the issues in the `Ready for Production Release` column (which the script references by default). Review the resulting relationship CSV file for any errors (identified by an error in the relationship type column) and spot check several relationship entries against their corresponding issues. Once reviewed, commit the relationships CSV to the release directory in the release branch.
 
 ## Pre-Release Actions
 
 Once all files are committed to the release branch, run the following Github actions in this order
 
-- Validate Without Relationships
-- Create Relationships
-- Update Labels in Related Records
-- Update Addresses
-- Update Last Modified (Set to Release Date)
-- Validate Files with Relationships
+- [Validate Without Relationships](https://github.com/ror-community/ror-updates/actions/workflows/validate.yml)
+- [Create Relationships](https://github.com/ror-community/ror-updates/actions/workflows/generate_relationships.yml)
+- [Update Labels in Related Records](https://github.com/ror-community/ror-updates/actions/workflows/update_labels.yml)
+- [Update Addresses](https://github.com/ror-community/ror-updates/actions/workflows/update_addresses.yml)
+- [Update Last Modified (Set date to the scheduled release date)](https://github.com/ror-community/ror-updates/actions/workflows/update_last_mod.yml)
+- [Validate Files with Relationships](https://github.com/ror-community/ror-updates/actions/workflows/validate.yml)
 
 If any errors are encountered when running each action, review and update files to correct for these issues, with a corresponding commit, and re-run until successful.
 
 
 ## Create Release Notes
 
-Once all actions have run successfully, pull down the updated and additional record files to your local branch and run the create release notes script on the release directory. Add the resulting release notes to ror-updates as a draft branch for publication after the release has been deployed.
+Once all actions have run successfully, pull down the updated and additional record files to your local branch and run the [create release notes script](https://github.com/ror-community/curation_ops/tree/main/create_release_notes) on the release directory. Add the resulting release notes to ror-updates as a draft branch for publication after the release has been deployed.
 
