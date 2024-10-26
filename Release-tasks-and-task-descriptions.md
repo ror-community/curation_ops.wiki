@@ -74,8 +74,8 @@
 
 - [ ] **Post-Release**
   - [ ] Update release issues with ROR IDs and close
-  - [ ] Move to Done (Released on Production) project column
   - [ ] Close milestone
+  - [ ] Archive release issues
 
 # Overview: Description of tasks
 
@@ -495,4 +495,24 @@ If any errors are encountered when running each action, review and update files 
 ## Create Release Notes
 
 Once all actions have run successfully, pull down the updated and additional record files to your local branch and run the [create release notes script](https://github.com/ror-community/curation_ops/tree/main/create_release_notes) on the release directory. Add the resulting release notes to ror-updates as a draft branch for publication after the release has been deployed.
+
+## During Release 
+
+Once all have release tests have passed, but prior to deploying to the data dump to Zenodo, merge the release release branch to main and publish the draft release notes.
+
+## Post-Release
+
+### Update release issues with ROR IDs and close
+
+Once the release is fully deployed and published to Zenodo, use the [close issues script](https://github.com/ror-community/curation_ops/tree/main/after_release/close_issues) to add comments to all release issues and close.
+
+### Close milestone
+
+Verify that all release issues have been closed (listed in the milestone description), update and close any not missed by the close issues script, then close the milestone. 
+
+### Archive release issues
+
+Once all issue have been updated with the release comments and closed, archive the release issues in the project.
+
+
 
