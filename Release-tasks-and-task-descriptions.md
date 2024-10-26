@@ -424,87 +424,72 @@ Rename the input files with the date and type, using the pattern {date}_{record_
 
 Create a release branch off the main branch in [ror-updates](https://github.com/ror-community/ror-updates) using the pattern `rc-v{release_version}{release_number}`, e.g. `rc-v1.54`. In this branch create three directories: `new`, `updates`, and `input_files`. Add the records to the directory corresponding to their type and the CSV file used to generate them to the input_files directory. Commit to the branch with a basic commit message summarizing the action, e.g. "Adding all new records through 2024/10/17 for release v1.54."
 
+# Run Post-Creation Tests on Records
 
-## Run Post-Creation Tests on Records
+Run the following tests on records created using the instructions in their corresponding READMEs:
 
-### New Records
-Test new records for:
-- JSON integrity
-- Duplicate values
-- Leading/trailing spaces
+### Tests to Run
+- JSON integrity check
+- Duplicate values across fields
+- Leading/trailing whitespace/punctuation
 - Unprintable characters
-- In-release duplicates
-- Production duplicates
+- Production duplicates (new records only)
+- IDs already in use on production
+
+### If not first ran on CSV files
+
+- In-release duplicates (new records only)
+- Duplicate URLs
 - Duplicate external IDs
-- IDs already in production
-- Perform bulk creation in validation mode to ensure everything is correctly set up.
 
-### Update Records
-For records that have been updated, check:
-- JSON integrity
-- Duplicate values
-- Leading/trailing spaces
-- Unprintable characters
-- Perform bulk updates in validation mode to verify changes are correctly applied.
+For each test, review output, make corrections either directly in files or through re-extraction/creation, delete test results, and commit changes.
 
-## Update Issues Based on Post-Creation Tests
+### Update Issues and Input CSV files After Tests
+After completing the test, update and issues to reflect any changes by:
+- Updating issues and CSV files with test-based corrections, such that they are consistent with any changes made in files. 
+- Documenting any neccessary context for any changes in issue comments
+- Reassigning issues to the appropriate columns
+- Closing issues and removing from the project
+- Deleting rows from the input CSV files for any records that have been dropped from the release.
 
 
-### Correct Issue Metadata
+### Move Issues to Ready for Production Release
 
-
-### Add Any Necessary Comments
-
-
-### Update Column Assignment in Project
-
-
-### Close Duplicate Record Issues
-
-
-## Re-Extract Metadata Once All Issues Have Been Updated/Corrected
-
-
-## Create Records with Re-Extracted/Updated Metadata
+Once all tests have been completed, use the move issues script to move the release issues to the `Ready for Production Release` column.
 
 
 # Pre-release prep
 
+
 ## Create Milestone and Add All Release Issues to Milestone
 
+[Create a milestone in ror-updates](https://github.com/ror-community/ror-updates/milestones/new), naming it with the release number (e.g v1.55). No due date or description is required. Note or copy the milestone number and use it in the script to add all issues to the milestone.
 
-## Commit Records to `ror-updates` Release Branch
 
+## Add ROR IDs to requests that reference new records
+
+For requests that reference new records in their relationships field, add the corresponding ROR IDs to the requests that reference them from the new records that were generated, replacing the issue number references. Use the `new records relationship` to identify or additionally search and filter with the scripts for finding text in issues. 
 
 ## Create and Validate Relationships File
 
-
-## Commit Relationships File to `ror-updates` Release Branch
+Once all requests have been updated with the new records ROR IDs, generate a CSV file all of all names and ROR IDs in the release directory using the script for getting all of these values. Then, proceed t use this as input to the create relationships script to generate a relationships CSV from the issues in the `Ready for Production Release` column (which the script references by default). Review the resulting relationship CSV file for any errors (identified by an error in the relationship type column) and spot check several relationship entries against their corresponding issues. Once reviewed, commit the relationships CSV to the release directory in the release branch.
 
 
 ## Pre-Release Actions
 
+Once all files are committed to the release branch, run the following Github actions in this order
 
-### Validate Without Relationships
+- Validate Without Relationships
+- Create Relationships
+- Update Labels in Related Records
+- Update Addresses
+- Update Last Modified (Set to Release Date)
+- Validate Files with Relationships
 
-
-### Create Relationships
-
-
-### Update Labels in Related Records
-
-
-### Update Addresses
-
-
-### Update Last Modified (Set to Release Date)
-
-
-### Validate Files with Relationships
+If any errors are encountered when running each action, review and update files to correct for these issues, with a corresponding commit, and re-run until successful.
 
 
 ## Create Release Notes
 
-
-### Add as Draft Pre-Publication
+Once all actions have run successfully, pull down the updated and additional record files to your local branch and run the create release notes script on the release directory. Add the resulting release notes to ror-updates as a draft branch for publication after the release has been deployed.
 
