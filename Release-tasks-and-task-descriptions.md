@@ -508,7 +508,7 @@ Once all have release tests have passed, but prior to deploying to the data dump
 
 ### Update release issues with ROR IDs and close
 
-Once the release is fully deployed and published to Zenodo, use the [close issues script](https://github.com/ror-community/curation_ops/tree/main/after_release/close_issues) to add comments to all release issues and close.
+Once the release is fully deployed and published to Zenodo, use the [close issues script](https://github.com/ror-community/curation_ops/tree/main/after_release/close_issues) with the release inputs files as input to add comments to all release issues and close.
 
 ### Close milestone
 
