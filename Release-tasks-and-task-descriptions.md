@@ -58,6 +58,7 @@
 - [ ] **Pre-Release Actions**
   - [ ] Validate without relationships
   - [ ] Create relationships
+  - [ ] Remove relationships to inactive records
   - [ ] Update labels in related records
   - [ ] Update addresses
   - [ ] Update last modified (set to release date)
