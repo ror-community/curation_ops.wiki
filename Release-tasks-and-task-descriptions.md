@@ -488,6 +488,7 @@ Once all files are committed to the release branch, run the following Github act
 
 - [Validate Without Relationships](https://github.com/ror-community/ror-updates/actions/workflows/validate.yml)
 - [Create Relationships](https://github.com/ror-community/ror-updates/actions/workflows/generate_relationships.yml)
+- [Remove relationships to inactive records](https://github.com/ror-community/ror-updates/actions/workflows/remove_relationships.yml)
 - [Update Labels in Related Records](https://github.com/ror-community/ror-updates/actions/workflows/update_labels.yml)
 - [Update Addresses](https://github.com/ror-community/ror-updates/actions/workflows/update_addresses.yml)
 - [Update Last Modified (Set date to the scheduled release date)](https://github.com/ror-community/ror-updates/actions/workflows/update_last_mod.yml)
