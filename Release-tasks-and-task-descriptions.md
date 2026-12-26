@@ -1,6 +1,7 @@
 # Release Task List
 
 - [ ] **Triage All Issues**
+  - [ ] Ingest bulk spreadsheet and CSV requests
   - [ ] Manual review and correction of all issues
   - [ ] Automated triage of all issues
   - [ ] Review and validation of updates encoding for update records
@@ -83,6 +84,56 @@
 The following are the steps required to process issues and prepare them for release, including triage, metadata extraction, tests, record creation, and pre and post release activities.
 
 # Triage All Issues
+
+## Ingest Bulk Spreadsheet and CSV Requests
+
+Use the [Ingest Bulk Record Requests](https://github.com/ror-community/ror-updates/actions/workflows/ingest_records.yml) workflow in [ror-updates](https://github.com/ror-community/ror-updates) to convert bulk partner or project spreadsheets into raw `new record` and `update record` issues labeled `triage needed`. Supported formats are `.xlsx`, `.csv`, and `.tsv`. Legacy binary `.xls` files and PDFs are rejected, so save `.xls` files as `.xlsx` or `.csv` before committing them.
+
+For security, the workflow runs only on manual `workflow_dispatch` against files committed to a branch in `ror-updates`. It never runs on external issue submissions and never downloads attachment URLs from issue bodies or comments.
+
+### Branch Directory Layout
+
+1. Create a branch `<target_branch>` in [ror-updates](https://github.com/ror-community/ror-updates), for example `2026-12-latam`.
+2. Commit one `.xlsx`, `.csv`, or `.tsv` file inside `<target_branch>/ingest/`, for example `2026-12-latam/ingest/chile_new_orgs.xlsx`.
+
+This mirrors `<target_branch>/input_files/` used later by `Generate Record Metadata CSVs` and `Create Records`, so the same branch can be reused across the full batch without colliding with `new_records_metadata.csv` or `update_records_metadata.csv`. If `<target_branch>/ingest/` does not exist on `<target_branch>`, the workflow checks top-level `ingest/` on `<target_branch>`.
+
+### Running the Workflow
+
+Dispatch [Ingest Bulk Record Requests](https://github.com/ror-community/ror-updates/actions/workflows/ingest_records.yml) from GitHub Actions or with `gh`:
+
+```sh
+# Preview row mapping and skipped rows in the job summary without opening issues
+gh workflow run ingest_records.yml -R ror-community/ror-updates \
+  -f target_branch=2026-12-latam \
+  -f dry_run=true
+
+# Create a new Project parent issue and link all child requests under it
+gh workflow run ingest_records.yml -R ror-community/ror-updates \
+  -f target_branch=2026-12-latam \
+  -f project_title="Project: LATAM bulk ingest"
+
+# Link child requests under an existing open Project issue
+gh workflow run ingest_records.yml -R ror-community/ror-updates \
+  -f target_branch=2026-12-latam \
+  -f parent_issue=47500
+```
+
+Workflow inputs:
+
+- `target_branch`: Required branch name containing `<target_branch>/ingest/` or `ingest/`.
+- `input_path`: Optional file or directory path on `target_branch`. When `<target_branch>/ingest/` holds more than one `.xlsx`, `.csv`, or `.tsv` file, the workflow stops with an error until `input_path` names one file to ingest per run.
+- `parent_issue`: Optional existing open `Project:` issue number. All created child issues link under that issue.
+- `create_project_issue`: Enabled by default. When `parent_issue` is blank and this input is `true`, the workflow creates a `Project:` parent issue labeled `project`. Set it to `false` with `parent_issue` blank to create standalone child issues.
+- `project_title`: Optional title override for an auto-created `Project:` parent issue.
+- `dry_run`: Set to `true` to validate parsing, row mapping, and issue compilation without creating GitHub issues or comments.
+
+### Output and Handoff to Triage
+
+- Each valid row becomes a raw `new record` or `update record` issue labeled `triage needed`, with no `Update:` line and no `auto-triaged` label. When an update row gives a ROR ID without an organization name, the workflow looks up the display name from the ROR v2 API.
+- When a `Project:` parent issue is used, each child issue carries `Follows from #<parent>.`, links to the parent as a GitHub sub-issue, and is recorded in a bot manifest comment on the parent issue alongside every skipped header, template example, duplicate, or invalid row.
+- Re-running the same file and `parent_issue` skips rows already present in the manifest comment or matching an existing open issue title, creating zero duplicates.
+- After ingest completes, the `Triage Issues` workflow picks up the new `triage needed` issues on its nightly sweep or via manual dispatch, followed by curator review in the steps below.
 
 ## Manual Review and Correction of All Issues
 
